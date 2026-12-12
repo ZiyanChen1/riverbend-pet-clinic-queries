@@ -48,7 +48,8 @@ Two design points that matter for the queries:
 - Recommended keeping the existing singular table names instead of renaming all 14 tables close to the deadline, since renaming would have meant changing every script and the ERD
 
 **Used AI as a reviewer, not a code writer**
-- Set a rule that the AI could only critique and explain, never write my SQL, and logged 18 interactions with my decisions and checks: see [AI_LOG.md](AI_LOG.md)
+- Wrote every query myself first, then used AI only to point out problems and explain concepts
+- Made the final design decisions myself, such as keeping person and shelter names in separate columns, and verified every result in SQL Server
 
 ## Business value
 
