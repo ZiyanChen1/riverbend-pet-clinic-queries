@@ -1,6 +1,47 @@
 # Riverbend Pet Clinic: Business Queries in SQL Server
 
-Twelve SQL queries answering operational and financial questions for a two-location veterinary clinic. Written for a 3-person team database project in MSBA 230 Database Management Systems at University of the Pacific (Fall 2026). This repository presents my part of the work, with enough background to show how it fits into the whole project.
+SQL Server analysis for a two-location veterinary clinic: twelve queries that track unpaid invoices, no-show rates, vaccine follow-ups and revenue by service, each verified against the underlying records.
+
+Built as my part of a 3-person database project in the MSBA program at University of the Pacific.
+
+## Business value
+
+Each query answers a question a clinic manager or finance team would act on:
+
+| Business need | Query | Decision it supports |
+|---|---|---|
+| **Cash flow** | Q7 Invoices with a balance due, largest first | Which clients to follow up with first to collect unpaid bills |
+| **Lost revenue** | Q9 Cancellation and no-show rate by clinic | Whether a clinic needs reminder calls or a no-show policy |
+| **Repeat visits** | Q6 Dogs and cats overdue for vaccines | Who to send vaccine reminders to |
+| **Client reactivation** | Q2 Pets with no completed visit | Which registered clients have never come in |
+| **Revenue mix and pricing** | Q3 Monthly revenue by service category | Which services drive revenue and how it changes month to month |
+| **Staffing** | Q4 Vet workload in the last 30 days | Whether work is balanced across vets |
+| **Billing accuracy** | Q11 Price update that leaves past invoices unchanged | Raising prices without creating billing disputes |
+
+**Illustrative estimate (hypothetical assumptions, not results from this project).** Suppose the two clinics book 80 appointments a day, 10% end as cancellations or no-shows, and an average visit is worth $120. That is about 8 empty slots and $960 of lost revenue a day. If Q9 and Q1 are used to target reminder calls and recover just 2 of those slots a day, that is about $60,000 a year over 250 working days. On the time side, Q3 and Q7 turn a monthly revenue summary and a weekly unpaid-invoice list, which could each take a few hours to build by hand in a spreadsheet, into queries that run in seconds.
+
+**Why the numbers can be trusted:** every query has a hand-check query that lists the underlying records, so a manager can see exactly where each total comes from before acting on it.
+
+## What I did
+
+**Wrote the business queries (Part 3)**
+- Wrote all 12 queries in SQL Server, each with a comment explaining the logic
+- Added a hand-check query after each one to confirm the results record by record
+- Delivered all queries on schedule; they ran without errors on a clean rebuild of the database and matched the hand-checked results
+
+**Reviewed and improved the team's database**
+- Reviewed the design and scripts against the client's requirements before starting the queries
+- Found business rules that were not enforced and revised the constraints so the database blocks invalid data, such as double-booked vets or pets
+- Expanded the sample data with the cases the queries needed (pets never vaccinated, unpaid and partly paid invoices, old cancelled visits), so every query could be tested
+
+**Kept the team's work consistent**
+- Checked calculations against individual records and investigated results that did not match
+- Shared every change with the team so the design document and ERD could be updated
+- Recommended keeping the existing singular table names instead of renaming all 14 tables close to the deadline, since renaming would have meant changing every script and the ERD
+
+**Used AI as a reviewer, not a code writer**
+- Wrote every query myself first, then used AI only to point out problems and explain concepts
+- Made the final design decisions myself, such as keeping person and shelter names in separate columns, and verified every result in SQL Server
 
 ## Background
 
@@ -29,45 +70,6 @@ The team designed 14 tables. The diagram below shows the main tables and relatio
 Two design points that matter for the queries:
 - `AppointmentService.PriceCharged` stores the price at the time of the visit, separate from `Service.CurrentPrice`, so a price change does not rewrite past bills (used in Q3 and Q11).
 - An invoice's balance is not stored; it is calculated as the invoice total minus all payments (used in Q7).
-
-## What I did
-
-**Wrote the business queries (Part 3)**
-- Wrote all 12 queries in SQL Server, each with a comment explaining the logic
-- Added a hand-check query after each one to confirm the results record by record
-- Delivered all queries on schedule; they ran without errors on a clean rebuild of the database and matched the hand-checked results
-
-**Reviewed and improved the team's database**
-- Reviewed the design and scripts against the client's requirements before starting the queries
-- Found business rules that were not enforced and revised the constraints so the database blocks invalid data, such as double-booked vets or pets
-- Expanded the sample data with the cases the queries needed (pets never vaccinated, unpaid and partly paid invoices, old cancelled visits), so every query could be tested
-
-**Kept the team's work consistent**
-- Checked calculations against individual records and investigated results that did not match
-- Shared every change with the team so the design document and ERD could be updated
-- Recommended keeping the existing singular table names instead of renaming all 14 tables close to the deadline, since renaming would have meant changing every script and the ERD
-
-**Used AI as a reviewer, not a code writer**
-- Wrote every query myself first, then used AI only to point out problems and explain concepts
-- Made the final design decisions myself, such as keeping person and shelter names in separate columns, and verified every result in SQL Server
-
-## Business value
-
-Each query answers a question a clinic manager or finance team would act on:
-
-| Business need | Query | Decision it supports |
-|---|---|---|
-| **Cash flow** | Q7 Invoices with a balance due, largest first | Which clients to follow up with first to collect unpaid bills |
-| **Lost revenue** | Q9 Cancellation and no-show rate by clinic | Whether a clinic needs reminder calls or a no-show policy |
-| **Repeat visits** | Q6 Dogs and cats overdue for vaccines | Who to send vaccine reminders to |
-| **Client reactivation** | Q2 Pets with no completed visit | Which registered clients have never come in |
-| **Revenue mix and pricing** | Q3 Monthly revenue by service category | Which services drive revenue and how it changes month to month |
-| **Staffing** | Q4 Vet workload in the last 30 days | Whether work is balanced across vets |
-| **Billing accuracy** | Q11 Price update that leaves past invoices unchanged | Raising prices without creating billing disputes |
-
-**Illustrative estimate (hypothetical assumptions, not results from this project).** Suppose the two clinics book 80 appointments a day, 10% end as cancellations or no-shows, and an average visit is worth $120. That is about 8 empty slots and $960 of lost revenue a day. If Q9 and Q1 are used to target reminder calls and recover just 2 of those slots a day, that is about $60,000 a year over 250 working days. On the time side, Q3 and Q7 turn a monthly revenue summary and a weekly unpaid-invoice list, which could each take a few hours to build by hand in a spreadsheet, into queries that run in seconds.
-
-**Why the numbers can be trusted:** every query has a hand-check query that lists the underlying records, so a manager can see exactly where each total comes from before acting on it.
 
 ## Business questions (03_Queries.sql)
 
