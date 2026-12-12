@@ -24,7 +24,7 @@ The team project had four parts:
 
 The team designed 14 tables. The diagram below shows the main tables and relationships my queries work with (simplified, redrawn for this repository).
 
-![Database diagram](docs/erd.png)
+![Database diagram](erd.png)
 
 Two design points that matter for the queries:
 - `AppointmentService.PriceCharged` stores the price at the time of the visit, separate from `Service.CurrentPrice`, so a price change does not rewrite past bills (used in Q3 and Q11).
